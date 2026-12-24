@@ -1,0 +1,2318 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>뮤즐랩 - INEQUAL LINK</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+    /* ==========================================
+    01. 기본 설정 (BASE)
+    ========================================== */
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        text-align: center;
+        padding: 30px 30px;
+        background-color: #222222;
+        color: #ffffff;
+        margin: 0;
+        zoom: 0.8;
+    }
+
+    .PAGE {
+        width: 80%;
+        max-width: 1500px;
+        margin: auto;
+    }
+
+    /* ========================================
+    02. BRAND / ACCOUNT — 브랜드 배너 / 계정 메뉴
+    ======================================== */
+
+    .HERO {
+        width: 100%;
+        max-width: 1500px;
+        height: 130px;
+        box-sizing: border-box;
+
+        background-image: url('../IMAGES/maze.png');
+        background-color: #292929;
+        background-size: cover;
+        background-position: center;
+
+        padding: 15px 30px;
+        margin: 0 auto 20px;
+
+        border: 1px solid #383838;
+        border-radius: 4px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+
+    /* 왼쪽 브랜드 영역 */
+
+    .HERO-BRAND {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+
+    /* 로고 */
+
+    .LOGO {
+        width: 65px;
+        height: 65px;
+        flex-shrink: 0;
+    }
+
+
+    /* 브랜드 텍스트 */
+
+    .HERO-TEXT {
+        text-align: left;
+    }
+
+    .HERO-TEXT h1 {
+        font-size: 35px;
+        margin: 0;
+    }
+
+    .HERO-TEXT p {
+        font-size: 12px;
+        margin: 3px 0 0;
+    }
+
+    .ACCOUNT-MENU {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+
+    /* 개별 메뉴 */
+
+    .ACCOUNT-ITEM {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        color: #cccccc;
+        font-size: 13px;
+
+        white-space: nowrap;
+        cursor: default;
+
+        transition: color 0.2s;
+    }
+
+    .ACCOUNT-ITEM:hover {
+        color: #ffffff;
+    }
+
+
+    /* 메뉴 아이콘 */
+
+    .ACCOUNT-ITEM i {
+        width: 17px;
+        height: 17px;
+    }
+
+
+    /* 구분선 */
+
+    .ACCOUNT-DIVIDER {
+        height: 28px;
+        border-left: 1px solid #666666;
+    }
+
+
+    /* 로그아웃 버튼 */
+
+    .ACCOUNT-LOGOUT {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        padding: 8px 12px;
+
+        background-color: #292929;
+        border: 1px solid #666666;
+        border-radius: 4px;
+
+        color: #ffffff;
+        font-size: 13px;
+
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .ACCOUNT-LOGOUT:hover {
+        background-color: #484848;
+    }
+
+    .ACCOUNT-LOGOUT i {
+        width: 17px;
+        height: 17px;
+    }
+
+    /* ==========================================
+    03. 공통 섹션 (SECTION)
+    ========================================== */
+
+    .SECTION {
+        margin-bottom: 12px;
+    }
+
+    .SECTION-HEADER {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 0;
+        margin-bottom: 20px;
+    }
+
+    .SECTION-HEADER i {
+        width: 15px;
+        height: 15px;
+    }
+
+    .SECTION-HEADER h2 {
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .SECTION-HEADER span {
+        margin-left: auto;
+        color: #888888;
+        font-size: 12px;
+    }
+
+
+    /* ========================================
+    04. INFO — 문제 정보
+    ======================================== */
+
+    .INFO-CARD {
+        background: #292929;
+        border: 1px solid #666666;
+        border-radius: 5px;
+        padding: 17px 20px;
+        min-width: 0;
+    }
+
+    /* 그림그리기 카드 내부 여백 조정 */
+    .INFO-TEST {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .INFO-TEST .DRAW-TOOLBAR {
+        margin-top: 0px;
+    }
+
+    .INFO-GRID {
+        display: grid;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .INFO-TOP {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .INFO-TOP h3 {
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .PUZZLE-NUMBER {
+        color: #888888;
+        font-size: 13px;
+    }
+
+    .INFO-TAGS {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+    .INFO-TAGS span {
+        background: #383838;
+        color: #cccccc;
+        border-radius: 20px;
+        padding: 4px 10px;
+        font-size: 11px;
+    }
+
+    .INFO-DESC {
+        border-top: 1px solid #383838;
+        color: #BBBBBB;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+        padding-top: 12px;
+        text-align: left;
+    }
+
+    .WARNING-SECTION {
+        margin-bottom: 12px;
+    }
+
+    .WARNING-BOX {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #292929;
+        border: 1px solid #666666;
+        border-radius: 5px;
+        padding: 10px 20px;
+        text-align: left;
+        margin-bottom: 12px;
+    }
+
+    .WARNING-BOX i {
+        width: 18px;
+        height: 18px;
+        color: #ffffff;
+        flex-shrink: 0;
+    }
+
+    .WARNING-BOX h2 {
+        font-size: 15px;
+        margin: 0;
+        font-weight: normal;
+        color: #ffffff;
+    }
+
+    .WARNING-TAG {
+        font-size: 15px;
+        color: #75B5FF;
+        border: 1px solid #75B5FF;
+        padding: 5px 8px;
+        border-radius: 3px;
+        flex-shrink: 0;
+    }
+
+
+    /* ========================================
+    05. QUESTION — 문제 풀이
+    ======================================== */
+
+    .QUESTION {
+        position: relative;
+        background: #292929;
+        background-color: #292929;
+        border: 1px solid #666666;
+        border-radius: 5px;
+        padding: 17px 22px 17px;
+        margin-top: 0px;
+    }
+
+    .QUESTION-HEADER {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid #383838;
+    }
+
+    .QUESTION-HEADER h3 {
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .QUESTION-NAV {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .QUESTION-NAV .CONTROL {
+        width: 34px;
+        height: 34px;
+        aspect-ratio: 1 / 1;
+    }
+
+    .PROGRESS {
+        color: #999999;
+        font-size: 12px;
+    }
+
+    .QUESTION-IMAGE {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+
+    .QUESTION-IMAGE iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+    }
+
+    /* 문제 제목 */
+    .QUESTION h2 {
+        font-size: 22px;
+        margin: 0 0 15px;
+    }
+
+    .QUESTION-TEXT {
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    /* 외부 HTML 문제 콘텐츠 */
+    .QUESTION-IMAGE-BOX {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 8 / 3;
+        height: auto;
+        overflow: hidden;
+        border: 1px solid #383838;
+        border-radius: 3px;
+        background: #222222;
+    }
+
+    .QUESTION-CONTENT {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border: none;
+        display: block;
+        background: #222222;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    /* ========================================
+    06. ANSWER — 정답 입력
+    ======================================== */
+
+    .ANSWER-AREA {
+        display: grid;
+        grid-template-columns: 1fr 220px;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .ANSWER-LEFT {
+        min-width: 0;
+    }
+
+    .ANSWER-RIGHT {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ANSWER-INPUT {
+        width: 100%;
+        height: 48px;
+        padding: 14px;
+        background: #222222;
+        border: 1px solid #444444;
+        border-radius: 4px;
+        color: #ffffff;
+        outline: none;
+        font-size: 14px;
+    }
+
+    .ANSWER-INPUT:focus {
+        outline: none;
+        border-color: #888888;
+    }
+
+    .ANSWER-CARD {
+        background: #292929;
+        border: 1px solid #666666;
+        border-radius: 5px;
+        padding: 17px 22px;
+    }
+
+    /* 정답 제출 버튼 */
+    .SUBMIT {
+        height: 44px;
+        background: #383838;
+        border: 1px solid #555555;
+        border-radius: 4px;
+        color: #ffffff;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .SUBMIT:hover {
+        background: #484848;
+    }
+
+    .SUBMIT-BUTTON {
+        width: 100%;
+        padding: 14px;
+        background: #383838;
+        color: #FFFFFF;
+        border: 1px solid #666666;
+        border-radius: 4px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .SUBMIT-BUTTON:hover {
+        background: #444444;
+    }
+
+    /* 정답 입력칸과 제출 버튼 높이 통일 */
+    .ANSWER-INPUT,
+    .SUBMIT-BUTTON {
+        height: 48px;
+        box-sizing: border-box;
+    }
+
+    .SUBMIT-BUTTON {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    /* ========================================
+    07. RESULT — 결과 메시지
+    ======================================== */
+
+    .RESULT {
+        display: none;
+        height: 40px;
+        min-height: 34px;
+        width: 100%;
+        align-items: center;
+        gap: 12px;
+        margin-top: 10px;
+        padding: 0 14px;
+        border: 1px solid;
+        border-radius: 5px;
+        font-size: 12px;
+        box-sizing: border-box;
+        animation: resultAppear 0.25s ease;
+        grid-column: 1 / -1;
+    }
+
+    /* 오답 */
+    .RESULT.WRONG {
+        display: flex;
+        background: #352727;
+        border-color: #e58a8a;
+        color: #e58a8a;
+    }
+
+    /* 정답 */
+    .RESULT.CORRECT {
+        display: flex;
+        background: #26352c;
+        border-color: #8ac99a;
+        color: #8ac99a;
+    }
+
+    /* 결과 아이콘 */
+    .RESULT i {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .RESULT strong {
+        white-space: nowrap;
+    }
+
+    .RESULT-ICON {
+        width: 21px;
+        height: 21px;
+        flex-shrink: 0;
+    }
+
+    /* 결과 문구 */
+    .RESULT-TEXT {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .RESULT-TITLE {
+        font-size: 14px;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .RESULT-DESC {
+        font-size: 12px;
+        opacity: 0.8;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    /* 미입력 */
+    .RESULT.INFO {
+        display: flex;
+        background-color: #353326;
+        border-color: #e0d77e;
+        color: #e0d77e;
+    }
+
+    /* 결과 등장 애니메이션 */
+    @keyframes resultAppear {
+        from {
+            opacity: 0;
+            transform: translateY(7px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+    /* ========================================
+    08. CONTROLS — 기능 버튼
+    ======================================== */
+
+    .CONTROLS {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+    }
+
+    .CONTROL {
+        aspect-ratio: 1;
+        background: #222222;
+        border: 1px solid #444444;
+        border-radius: 4px;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .CONTROL:hover {
+        background: #383838;
+    }
+
+    .CONTROL i {
+        width: 17px;
+        height: 17px;
+    }
+
+    /* 기능 버튼 배치 */
+    .CONTROL-GRID {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+    }
+
+    /* 아이콘 버튼 */
+    .NAV-BUTTON {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        padding: 0;
+        background: #292929;
+        color: #FFFFFF;
+        border: 1px solid #444444;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .NAV-BUTTON:hover {
+        background: #383838;
+    }
+
+    .NAV-BUTTON i {
+        width: 17px;
+        height: 17px;
+    }
+
+    .NAV-BUTTON:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+
+
+    /* ========================================
+    09. DRAWING — 그림판
+    ======================================== */
+
+    /* 그림판 캔버스 */
+    #DRAW-CANVAS {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+        touch-action: none;
+    }
+
+    #DRAW-CANVAS.active {
+        pointer-events: auto;
+        cursor: crosshair;
+    }
+
+    /* 그림판 영역의 드래그 선택 방지 */
+    .QUESTION-IMAGE-BOX,
+    .QUESTION-IMAGE-BOX img,
+    #DRAW-CANVAS {
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    /* 그림판 툴바 */
+    .DRAW-TOOLBAR {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+
+        gap: 10px;
+        padding: 0;
+        margin-top: 0;
+        padding-top: 0px;
+        border-top: 1px solid #383838;
+
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        border-radius: 8px;
+    }
+
+    .DRAW-TOOLBAR.active {
+        display: flex;
+    }
+
+    .DRAW-TOOLBAR.active {
+        display: flex;
+    }
+
+    /* 그림 도구 버튼 */
+    .DRAW-TOOL {
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        background: #303030;
+        color: #FFFFFF;
+        border: 1px solid #444444;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 2px;
+    }
+
+    .DRAW-TOOL:hover,
+    .DRAW-TOOL.selected {
+        background: #1678C9;
+        border-color: #399BEA;
+    }
+
+    .DRAW-TOOL i {
+        width: 17px;
+        height: 17px;
+    }
+
+    /* 구분선 */
+    .DRAW-DIVIDER {
+        width: 1px;
+        height: 30px;
+        background: #666666;
+        margin: 0 8px;
+    }
+
+    /* 색상 선택 */
+    .DRAW-COLORS {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 3px;
+    }
+
+    /* 비활성화된 색상 및 굵기 버튼 */
+    .DRAW-COLORS.disabled .DRAW-COLOR,
+    .DRAW-SIZES.disabled .DRAW-SIZE-BUTTON,
+    .DRAW-ACTIONS .DRAW-TOOL:disabled {
+        opacity: 0.45;
+        filter: none;
+        cursor: not-allowed;
+        pointer-events: auto;
+        transition: opacity 0.2s ease;
+    }
+
+    /* 비활성화된 버튼도 기존 색상 유지 */
+    .DRAW-COLOR:disabled,
+    .DRAW-SIZE-BUTTON:disabled,
+    .DRAW-TOOL:disabled {
+        opacity: 0.45;
+        filter: none;
+        cursor: not-allowed;
+    }
+
+    /* 다시 펜을 선택하면 원래 모습으로 복귀 */
+    .DRAW-COLOR,
+    .DRAW-SIZE-BUTTON {
+        transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    /* 색상 버튼 */
+    .DRAW-COLOR {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        border-radius: 4px;
+        background: var(--swatch);
+        border: 1px solid #666666;
+        cursor: pointer;
+    }
+
+    .DRAW-COLOR.selected {
+        outline: 2px solid #FFFFFF;
+        outline-offset: 2px;
+    }
+
+    /* 선 굵기 선택 */
+    .DRAW-SIZES {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 2px;
+        display: contents;
+    }
+
+    .DRAW-SIZE-BUTTON {
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        background: #303030;
+        border: 1px solid #444444;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .DRAW-SIZE-BUTTON:hover,
+    .DRAW-SIZE-BUTTON.selected {
+        background: #1678C9;
+        border-color: #399BEA;
+    }
+
+    .DRAW-SIZE-DOT {
+        display: block;
+        width: var(--dot-size);
+        height: var(--dot-size);
+        border-radius: 50%;
+        background: #FFFFFF;
+    }
+
+    /* 도구 행 */
+    .DRAW-ROW {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 5px;
+    }
+
+    /* 상단과 하단 행 */
+    .DRAW-ROW-TOP,
+    .DRAW-ROW-BOTTOM {
+        margin-bottom: 5px;
+    }
+
+    /* 기능별 그룹 */
+    .DRAW-GROUP {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+    }
+
+    /* 색깔 그룹 */
+    .DRAW-COLORS {
+        gap: 5px;
+        padding: 0 3px;
+    }
+
+    /* 굵기 그룹 */
+    .DRAW-SIZES {
+        gap: 5px;
+        padding: 0 2px;
+    }
+
+    /* 도구 및 실행 버튼 */
+    .DRAW-GROUP .DRAW-TOOL {
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        margin: 0;
+    }
+
+    /* 색상 버튼 */
+    .DRAW-GROUP .DRAW-COLOR {
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+    }
+
+    /* 굵기 버튼 */
+    .DRAW-GROUP .DRAW-SIZE-BUTTON {
+        flex: 0 0 30px;
+        width: 30px;
+        height: 30px;
+    }
+
+    /* 그림판 모바일 반응형 */
+    @media (max-width: 600px) {
+
+        .DRAW-TOOLBAR {
+            gap: 4px;
+            padding: 5px;
+        }
+
+        .DRAW-TOOL {
+            flex-basis: 29px;
+            width: 29px;
+            height: 29px;
+        }
+
+        .DRAW-COLORS {
+            gap: 5px;
+        }
+
+        .DRAW-COLOR {
+            flex-basis: 17px;
+            width: 17px;
+            height: 17px;
+        }
+
+        .DRAW-ROW {
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .DRAW-GROUP .DRAW-TOOL {
+            flex-basis: 29px;
+            width: 29px;
+            height: 29px;
+        }
+
+        .DRAW-GROUP .DRAW-COLOR {
+            flex-basis: 17px;
+            width: 17px;
+            height: 17px;
+        }
+    }
+
+
+    /* ========================================
+    10. MISC — 기타 요소
+    ======================================== */
+
+    /* 상단 헤더 */
+    .HEADER {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #383838;
+    }
+
+    .BRAND {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    /* 퍼즐 정보 */
+    .PUZZLE-INFO {
+        padding: 20px 0 8px;
+    }
+
+    .PUZZLE-INFO h1 {
+        font-size: 32px;
+        margin: 0 0 10px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .PUZZLE-INDEX {
+        font-size: 36px;
+        font-weight: normal;
+        letter-spacing: 1px;
+        position: relative;
+        top: 3px;
+    }
+
+    .SUBTITLE {
+        color: #AAAAAA;
+        font-size: 16px;
+        margin: 0 0 12px;
+    }
+
+    /* 문제 정보 헤더 */
+    .INFO-TEST-HEADER {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+
+    /* ========================================
+    11. RESPONSIVE — 반응형
+    ======================================== */
+
+    /* 화면 높이가 작은 데스크톱에서 세로 공간 압축 */
+    @media screen and (min-width: 901px) and (max-height: 900px) {
+
+        body {
+            padding-top: 15px;
+            padding-bottom: 20px;
+        }
+
+        .HERO {
+            padding-top: 15px;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+    }
+
+    /* 모바일 반응형 */
+    @media (max-width: 600px) {
+
+        body {
+            padding: 40px 20px;
+        }
+
+        .PAGE {
+            width: 80%;
+        }
+
+        .MAIN {
+            gap: 15px;
+        }
+
+        .LOGO {
+            width: 75px;
+            height: 75px;
+        }
+
+        .MAIN h1 {
+            font-size: 35px;
+        }
+
+        .DESCRIPTION {
+            font-size: 16px;
+        }
+
+        .QUESTION-IMAGE {
+            height: 300px;
+        }
+
+        .ANSWER-AREA {
+            grid-template-columns: 1fr;
+        }
+
+        .ANSWER-RIGHT {
+            gap: 8px;
+        }
+
+        .INFO-TOP h3 {
+            font-size: 19px;
+        }
+    }
+
+    /* 모바일 추가 반응형 */
+    @media (max-width: 600px) {
+
+        body {
+            padding: 20px;
+        }
+
+        .PAGE {
+            width: 100%;
+        }
+
+        .QUESTION {
+            padding: 18px;
+        }
+
+        .PUZZLE-INFO h1 {
+            font-size: 26px;
+        }
+
+        .ANSWER-AREA {
+            grid-template-columns: 1fr;
+        }
+
+        .ANSWER-RIGHT {
+            flex-direction: column;
+        }
+
+        .NAV-BUTTON {
+            font-size: 13px;
+        }
+    }
+    
+/* 두 번째 수정본의 디자인을 최종 우선 적용 */
+
+</style>
+</head>
+
+<body>
+    
+<div class="PAGE">
+
+    <div class="HERO">
+
+        <!-- 왼쪽: 브랜드 -->
+        <div class="HERO-BRAND">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 400 420"
+                class="LOGO">
+
+                <g id="Placed_SVG">
+                    <path fill="#FFFFFF"
+                    d="M 0.63 98.49 L 43.84 72.13 L 159.4 149.67 L 238.87 104.6 L 243.57 326.65 L 399.67 239.89 L 400 289.09 L 187.78 410 L 106.11 364.04 L 106.34 318.78 L 196.53 371.32 L 196.53 172.62 L 147.27 201.14 L 48.89 131.84 L 47.96 327.47 L 0 300.6 Z"/>
+
+                    <path fill="#FFFFFF"
+                    d="M 234.77 10 L 314.98 57.1 L 314.23 248.64 L 271.7 274.64 L 269.57 50.26 L 162.28 111.51 L 117.02 79.6 Z"/>
+                </g>
+
+            </svg>
+
+            <div class="HERO-TEXT">
+                <h1>MUZZLELAB</h1>
+                <p>미궁 풀이 사이트 뮤즐랩</p>
+            </div>
+
+        </div>
+
+
+        <!-- 오른쪽: 계정 메뉴 -->
+        <div class="ACCOUNT-MENU">
+
+            <div class="ACCOUNT-ITEM">
+                <i data-lucide="user-round"></i>
+                <span>계정 정보</span>
+            </div>
+
+            <div class="ACCOUNT-ITEM">
+                <i data-lucide="history"></i>
+                <span>풀이 기록</span>
+            </div>
+
+            <div class="ACCOUNT-ITEM">
+                <i data-lucide="settings"></i>
+                <span>설정</span>
+            </div>
+
+            <div class="ACCOUNT-DIVIDER"></div>
+
+            <button type="button"
+                class="ACCOUNT-LOGOUT"
+                id="LOGOUT-BUTTON">
+
+                <i data-lucide="log-out"></i>
+                <span>로그아웃</span>
+
+            </button>
+
+        </div>
+    
+    </div>
+
+    <!-- 문제 정보 -->
+    <section class="SECTION">
+        <div class="SECTION-HEADER">
+            <i data-lucide="book-open"></i>
+            <h2>미궁문제</h2>
+        </div>
+
+        <div class="INFO-GRID">
+
+            <div class="TOP">
+        
+
+                <div class="WARNING-BOX">
+                    <span class="WARNING-TAG">그림</span>
+
+                    <p class="INFO-DESC">
+                    </p>
+
+                    <!-- 원본의 그림판 도구 -->
+                    <div class="DRAW-TOOLBAR" id="DRAW-TOOLBAR">
+
+                        <!-- 상단: 도구그룹 + 색깔그룹 -->
+                        <div class="DRAW-ROW DRAW-ROW-TOP">
+
+                            <div class="DRAW-GROUP DRAW-TOOLS">
+                                <button type="button" class="DRAW-TOOL" id="HAND-TOOL" title="이동">
+                                    <i data-lucide="move"></i>
+                                </button>
+                                <button type="button" class="DRAW-TOOL" id="PEN-TOOL" title="펜">
+                                    <i data-lucide="pencil"></i>
+                                </button>
+                                <button type="button" class="DRAW-TOOL" id="ERASER-TOOL" title="지우개">
+                                    <i data-lucide="eraser"></i>
+                                </button>
+                                <button type="button" class="DRAW-TOOL" id="UNDO" title="실행 취소">
+                                    <i data-lucide="undo"></i>
+                                </button>
+                                <button type="button" class="DRAW-TOOL" id="REDO" title="다시 실행">
+                                    <i data-lucide="redo"></i>
+                                </button>
+                                <button type="button" class="DRAW-TOOL" id="CLEAR-DRAW" title="전체 지우기">
+                                    <i data-lucide="trash-2"></i>
+                                </button>
+                            </div>
+
+                            <div class="DRAW-GROUP DRAW-COLORS" aria-label="색상 선택">
+                                <button type="button" class="DRAW-COLOR" data-color="#EF4444" style="--swatch:#EF4444" title="빨강"></button>
+                                <button type="button" class="DRAW-COLOR" data-color="#F59E0B" style="--swatch:#F59E0B" title="주황"></button>
+                                <button type="button" class="DRAW-COLOR" data-color="#FACC15" style="--swatch:#FACC15" title="노랑"></button>
+                                <button type="button" class="DRAW-COLOR" data-color="#22C55E" style="--swatch:#22C55E" title="초록"></button>
+                                <button type="button" class="DRAW-COLOR" data-color="#3B82F6" style="--swatch:#3B82F6" title="파랑"></button>
+                                <button type="button" class="DRAW-COLOR" data-color="#A855F7" style="--swatch:#A855F7" title="보라"></button>
+                                <button type="button" class="DRAW-COLOR" data-color="#FFFFFF" style="--swatch:#FFFFFF" title="흰색"></button>
+                            </div>
+
+                            <div class="DRAW-GROUP DRAW-SIZES" role="group" aria-label="선 굵기 선택">
+                                <button type="button" class="DRAW-SIZE-BUTTON" data-size="2.5" title="굵기1" aria-label="얇게">
+                                    <span class="DRAW-SIZE-DOT" style="--dot-size:7px"></span>
+                                </button>
+                                <button type="button" class="DRAW-SIZE-BUTTON" data-size="5" title="굵기2" aria-label="보통">
+                                    <span class="DRAW-SIZE-DOT" style="--dot-size:10px"></span>
+                                </button>
+                                <button type="button" class="DRAW-SIZE-BUTTON" data-size="7.5" title="굵기3" aria-label="보통">
+                                    <span class="DRAW-SIZE-DOT" style="--dot-size:13px"></span>
+                                </button>
+                                <button type="button" class="DRAW-SIZE-BUTTON" data-size="10" title="굵기4" aria-label="더 굵게">
+                                    <span class="DRAW-SIZE-DOT" style="--dot-size:16px"></span>
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- 문제 풀이 -->
+    <section class="SECTION">
+
+        <main class="QUESTION">
+            <div class="QUESTION-HEADER">
+                <h3>
+                    [ INEQUAL LINK ]
+                </h3>
+
+                <div class="QUESTION-NAV">
+                    
+                    <h3>
+                        <span id="CURRENT-STEP"> 01 </span>번 문제 [
+                        <span id="CURRENT-CATEGORY">인물</span> ]
+                    </h3>
+                    
+                    <button class="CONTROL" id="PREV" title="이전">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+
+                    <button class="CONTROL" id="NEXT" title="다음">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="QUESTION-IMAGE-BOX" id="QUESTION-IMAGE-BOX">
+                <img
+                    id="QUESTION-CONTENT"
+                    class="QUESTION-CONTENT"
+                    alt="문제 이미지"
+                >
+
+                <canvas id="DRAW-CANVAS"></canvas>
+            </div>
+        </main>
+    </section>
+
+    <section class="SECTION">
+        <div class="ANSWER-CARD">
+            <div class="ANSWER-AREA">
+                <div class="ANSWER-LEFT">
+                    <input
+                        class="ANSWER-INPUT"
+                        id="ANSWER"
+                        placeholder="정답을 입력하세요."
+                    >
+
+                    <div class="RESULT" id="RESULT" aria-live="polite">
+                        <i data-lucide="x-circle" class="RESULT-ICON"></i>
+                        <i data-lucide="check-circle" class="RESULT-ICON"></i>
+                        <i data-lucide="alert-circle" class="RESULT-ICON"></i>
+                        <div class="RESULT-TEXT">
+                            <strong id="RESULT-TITLE"></strong>
+                            <span id="RESULT-DESC"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ANSWER-RIGHT">
+                    <button class="SUBMIT" id="SUBMIT">
+                        정답 제출
+                    </button>
+
+                    <div class="CONTROLS">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+
+    /* ========================================
+       01. INITIALIZE — 초기 설정
+    ======================================== */
+
+    lucide.createIcons();
+
+    /* ========================================
+       02. DATA — 문제 데이터 및 진행 상태
+    ======================================== */
+
+    /* 문제 데이터 */
+    const questions = [
+        {
+            number: "001",
+            title: "첫 번째 문제",
+            category: "음식",
+            text: "여기에 첫 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/001.png",
+            answer: "오레오"
+        },
+        {
+            number: "002",
+            title: "두 번째 문제",
+            category: "차량",
+            text: "여기에 두 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/002.png",
+            answer: "레미콘"
+        },
+        {
+            number: "003",
+            title: "세 번째 문제",
+            category: "인물",
+            text: "여기에 세 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/003.png",
+            answer: "사오정"
+        },
+        {
+            number: "004",
+            title: "네 번째 문제",
+            category: "식물",
+            text: "여기에 네 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/004.png",
+            answer: "양귀비"
+        },
+        {
+            number: "005",
+            title: "다섯 번째 문제",
+            category: "악세서리",
+            text: "여기에 다섯 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/005.png",
+            answer: "손목시계"
+        },
+        {
+            number: "006",
+            title: "여섯 번째 문제",
+            category: "지역",
+            text: "여기에 여섯 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/006.png",
+            answer: "오키나와"
+        },
+        {
+            number: "007",
+            title: "일곱 번째 문제",
+            category: "차량",
+            text: "여기에 일곱 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/007.png",
+            answer: "소방차"
+        },
+        {
+            number: "008",
+            title: "여덞 번째 문제",
+            category: "음식",
+            text: "여기에 여덞 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/008.png",
+            answer: "바나나우유"
+        },
+        {
+            number: "009",
+            title: "아홉 번째 문제",
+            category: "사자성어",
+            text: "여기에 아홉 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/009.png",
+            answer: "동문서답"
+        },
+        {
+            number: "010",
+            title: "열 번째 문제",
+            category: "음식",
+            text: "여기에 열 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/010.png",
+            answer: "한정선"
+        },
+        {
+            number: "011",
+            title: "열한 번째 문제",
+            category: "역사",
+            text: "여기에 열한 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/011.png",
+            answer: "통일신라"
+        },
+        {
+            number: "012",
+            title: "열두 번째 문제",
+            category: "사자성어",
+            text: "여기에 열두 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/012.png",
+            answer: "우왕좌왕"
+        },
+        {
+            number: "013",
+            title: "열세 번째 문제",
+            category: "음식",
+            text: "여기에 열세 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/013.png",
+            answer: "김치볶음밥"
+        },
+        {
+            number: "014",
+            title: "열네 번째 문제",
+            category: "음식",
+            text: "여기에 열네 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/014.png",
+            answer: "소금빵"
+        },
+        {
+            number: "015",
+            title: "열다섯 번째 문제",
+            category: "행동",
+            text: "여기에 열다섯 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/015.png",
+            answer: "하이파이브"
+        },
+        {
+            number: "016",
+            title: "열여섯 번째 문제",
+            category: "대결",
+            text: "여기에 열여섯 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/016.png",
+            answer: "심사위원"
+        },
+        {
+            number: "017",
+            title: "열일곱 번째 문제",
+            category: "메신저",
+            text: "여기에 열일곱 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/017.png",
+            answer: "이모티콘"
+        },
+        {
+            number: "018",
+            title: "열여덞 번째 문제",
+            category: "연결",
+            text: "여기에 열여덞 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/018.png",
+            answer: "와이파이"
+        },
+        {
+            number: "019",
+            title: "열아홉 번째 문제",
+            category: "수사법",
+            text: "여기에 열아홉 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/019.png",
+            answer: "유도신문"
+        },
+        {
+            number: "020",
+            title: "스무 번째 문제",
+            category: "인물",
+            text: "여기에 스무 번째 문제 내용을 작성하세요.",
+            image: "../PUZZLE 01/020.png",
+            answer: "목도리도마뱀"
+        },
+        {
+            number: "END",
+            title: "엔딩",
+            category: "X",
+            text: "여기에 엔딩 내용을 작성하세요.",
+            image: "../PUZZLE 01/END.png",
+            answer: "X"
+        }
+    ];
+
+    /* 현재 문제 단계 */
+    let currentStep = 0;
+
+    /* 문제별 정답 완료 기록 */
+    const solvedQuestions = questions.map(() => false);
+
+    /* ========================================
+       03. DRAW-SETTINGS — 그림판 기본 설정
+    ======================================== */
+
+    /* 그림판 HTML 요소 */
+    const canvas = document.getElementById("DRAW-CANVAS");
+    const ctx = canvas.getContext("2d");
+    const toolbar = document.getElementById("DRAW-TOOLBAR");
+
+    /* 그림판 도구 상태 */
+    let drawing = false;
+    let currentTool = null;
+    let currentColor = "#EF4444";
+    let currentSize = 5;
+
+    /* 마지막 포인터 좌표 */
+    let lastX = 0;
+    let lastY = 0;
+
+    /* 캔버스 초기화 상태 */
+    let canvasReady = false;
+
+    /* 문제별 그림 기록 */
+    const strokesByQuestion = questions.map(() => []);
+
+    /* 문제별 실행 취소 및 다시 실행 기록 */
+    const undoStacks = questions.map(() => []);
+    const redoStacks = questions.map(() => []);
+
+    /* 현재 그리고 있는 획 */
+    let activeStroke = null;
+
+    /* 지우개 이동 기록 */
+    let eraserSegments = [];
+
+    /* ========================================
+       04. DRAW-RENDER — 그림 저장 및 렌더링
+    ======================================== */
+
+    /* 그림 데이터 복제 */
+    function cloneStrokes(strokes) {
+        return JSON.parse(JSON.stringify(strokes));
+    }
+
+    /* 그림 저장 */
+    function saveDrawing() {
+        // 획 데이터는 strokesByQuestion에 실시간으로 보관됩니다.
+    }
+
+    /* 그림 렌더링 */
+    function renderStrokes() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        strokesByQuestion[currentStep].forEach(stroke => {
+            stroke.segments.forEach(segment => {
+                if (segment.length === 0) return;
+
+                ctx.beginPath();
+                ctx.moveTo(segment[0].x, segment[0].y);
+
+                segment.slice(1).forEach(point => {
+                    ctx.lineTo(point.x, point.y);
+                });
+
+                ctx.strokeStyle = stroke.color;
+                ctx.lineWidth = stroke.size;
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.globalCompositeOperation = "source-over";
+                ctx.stroke();
+
+                if (segment.length === 1) {
+                    ctx.beginPath();
+                    ctx.arc(
+                        segment[0].x,
+                        segment[0].y,
+                        stroke.size / 2,
+                        0,
+                        Math.PI * 2
+                    );
+                    ctx.fillStyle = stroke.color;
+                    ctx.fill();
+                }
+            });
+        });
+
+        ctx.globalCompositeOperation = "source-over";
+    }
+
+    /* 현재 문제의 그림 기록 초기화 */
+    function clearCurrentDrawing() {
+        strokesByQuestion[currentStep] = [];
+        undoStacks[currentStep] = [];
+        redoStacks[currentStep] = [];
+
+        activeStroke = null;
+        eraserSegments = [];
+
+        renderStrokes();
+    }
+
+    /* 그림 복원 */
+    function restoreDrawing() {
+        renderStrokes();
+    }
+
+    /* 그림판 닫기 */
+    function closeDrawingPanel() {
+        stopDrawing();
+
+        toolbar.classList.add("active");
+        canvas.classList.add("active");
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    /* 캔버스 크기 변경 시 획 좌표도 함께 조정 */
+    function resizeCanvas() {
+        if (!canvasReady) return;
+
+        const box = canvas.parentElement;
+        const width = Math.max(1, Math.round(box.clientWidth));
+        const height = Math.max(1, Math.round(box.clientHeight));
+
+        if (canvas.width === width && canvas.height === height) return;
+
+        const scaleX = width / canvas.width;
+        const scaleY = height / canvas.height;
+
+        strokesByQuestion.forEach(strokes => {
+            strokes.forEach(stroke => {
+                stroke.segments.forEach(segment => {
+                    segment.forEach(point => {
+                        point.x *= scaleX;
+                        point.y *= scaleY;
+                    });
+                });
+            });
+        });
+
+        canvas.width = width;
+        canvas.height = height;
+
+        if (toolbar.classList.contains("active")) renderStrokes();
+    }
+
+    /* ========================================
+       05. DRAW-TOOLS — 그림판 도구 설정
+    ======================================== */
+
+    /* 펜 / 지우개 / 손 도구 선택 */
+    function selectTool(tool) {
+        currentTool = tool;
+
+        const isPen = tool === "pen";
+        const isEraser = tool === "eraser";
+        const isHand = tool === "hand";
+
+        document.getElementById("PEN-TOOL").classList.toggle("selected", isPen);
+        document.getElementById("ERASER-TOOL").classList.toggle("selected", isEraser);
+
+        // 손 또는 지우개 선택 시 색상 및 굵기 잠금
+        const lockEditingOptions = isHand || isEraser;
+
+        document.querySelectorAll(".DRAW-COLORS").forEach(group => {
+            group.classList.toggle("disabled", lockEditingOptions);
+        });
+
+        document.querySelectorAll(".DRAW-SIZES").forEach(group => {
+            group.classList.toggle("disabled", lockEditingOptions);
+        });
+
+        // 색상 버튼 잠금
+        document.querySelectorAll(".DRAW-COLOR").forEach(button => {
+            button.disabled = lockEditingOptions;
+        });
+
+        // 굵기 버튼 잠금
+        document.querySelectorAll(".DRAW-SIZE-BUTTON").forEach(button => {
+            button.disabled = lockEditingOptions;
+        });
+
+        // 실행 취소 / 다시 실행 / 전체 삭제 잠금
+        const lockActions = isHand;
+
+        document.querySelectorAll(
+            "#UNDO, #REDO, #CLEAR-DRAW"
+        ).forEach(button => {
+            button.disabled = lockActions;
+        });
+
+        document.getElementById("HAND-TOOL").classList.toggle("selected", isHand);
+
+        // 펜 선택 해제 시 색상 및 굵기 선택 표시 초기화
+        if (!isPen) {
+            document.querySelectorAll(".DRAW-COLOR").forEach(button => {
+                button.classList.remove("selected");
+            });
+
+            document.querySelectorAll(".DRAW-SIZE-BUTTON").forEach(button => {
+                button.classList.remove("selected");
+                button.setAttribute("aria-pressed", "false");
+            });
+        }
+
+        // 펜을 선택하면 마지막으로 사용한 색상과 굵기 복원
+        if (isPen) {
+            document.querySelectorAll(".DRAW-COLOR").forEach(button => {
+                button.classList.toggle(
+                    "selected",
+                    button.dataset.color === currentColor
+                );
+            });
+
+            document.querySelectorAll(".DRAW-SIZE-BUTTON").forEach(button => {
+                const selected = Number(button.dataset.size) === currentSize;
+
+                button.classList.toggle("selected", selected);
+                button.setAttribute("aria-pressed", selected ? "true" : "false");
+            });
+        }
+
+        canvas.style.cursor = isEraser
+            ? 'url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221%22 fill=%22white%22/%3E%3C/svg%3E") 12 12, crosshair'
+            : isPen ? "crosshair"
+            : isHand ? "grab"
+            : "default";
+
+        // 손 도구 선택 시 그림 캔버스 숨기기
+        canvas.style.visibility = isHand ? "hidden" : "visible";
+    }
+
+    /* 도구 선택 이벤트 */
+    document.getElementById("PEN-TOOL").addEventListener("click", () => {
+        selectTool("pen");
+    });
+
+    document.getElementById("ERASER-TOOL").addEventListener("click", () => {
+        selectTool("eraser");
+    });
+
+    document.getElementById("HAND-TOOL").addEventListener("click", () => {
+        selectTool("hand");
+    });
+
+    /* 색상 선택 */
+    document.querySelectorAll(".DRAW-COLOR").forEach(button => {
+        button.addEventListener("click", () => {
+            currentColor = button.dataset.color;
+
+            document.querySelectorAll(".DRAW-COLOR").forEach(colorButton => {
+                colorButton.classList.remove("selected");
+            });
+
+            button.classList.add("selected");
+        });
+    });
+
+    /* 선 굵기 선택 */
+    document.querySelectorAll(".DRAW-SIZE-BUTTON").forEach(button => {
+        button.addEventListener("click", () => {
+            currentSize = Number(button.dataset.size);
+
+            document.querySelectorAll(".DRAW-SIZE-BUTTON").forEach(sizeButton => {
+                const selected = sizeButton === button;
+                sizeButton.classList.toggle("selected", selected);
+                sizeButton.setAttribute("aria-pressed", selected ? "true" : "false");
+            });
+        });
+    });
+
+    /* 그림판 기본 활성화 */
+    toolbar.classList.add("active");
+    canvas.classList.add("active");
+
+    selectTool("hand");
+
+    resizeCanvas();
+    restoreDrawing();
+
+    /* ========================================
+       06. DRAW-HISTORY — 그림 기록 관리
+    ======================================== */
+
+    /* 실행 취소 기록 저장 */
+    function recordUndo() {
+        undoStacks[currentStep].push(cloneStrokes(strokesByQuestion[currentStep]));
+
+        if (undoStacks[currentStep].length > 50) {
+            undoStacks[currentStep].shift();
+        }
+
+        redoStacks[currentStep] = [];
+    }
+
+    /* 실행 취소 */
+    function undoDrawing() {
+        const stack = undoStacks[currentStep];
+        if (stack.length === 0) return;
+
+        redoStacks[currentStep].push(cloneStrokes(strokesByQuestion[currentStep]));
+        strokesByQuestion[currentStep] = stack.pop();
+
+        renderStrokes();
+        saveDrawing();
+    }
+
+    /* 다시 실행 */
+    function redoDrawing() {
+        const stack = redoStacks[currentStep];
+        if (stack.length === 0) return;
+
+        undoStacks[currentStep].push(cloneStrokes(strokesByQuestion[currentStep]));
+        strokesByQuestion[currentStep] = stack.pop();
+
+        renderStrokes();
+        saveDrawing();
+    }
+
+    /* 실행 취소 버튼 */
+    document.getElementById("UNDO").addEventListener("click", () => {
+        undoDrawing();
+    });
+
+    /* 다시 실행 버튼 */
+    document.getElementById("REDO").addEventListener("click", () => {
+        redoDrawing();
+    });
+
+    /* 전체 지우기 */
+    document.getElementById("CLEAR-DRAW").addEventListener("click", () => {
+        if (strokesByQuestion[currentStep].length === 0) return;
+
+        recordUndo();
+        strokesByQuestion[currentStep] = [];
+
+        renderStrokes();
+        saveDrawing();
+    });
+
+    /* ========================================
+       07. DRAW-EVENTS — 그림판 입력 및 이벤트
+    ======================================== */
+
+    /* 캔버스 좌표: 캔버스 내부 여부도 함께 반환 */
+    function getPointerPosition(event) {
+        const rect = canvas.getBoundingClientRect();
+
+        // 화면상의 마우스 좌표를 캔버스 내부 좌표로 변환
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+
+        const x = (event.clientX - rect.left) * scaleX;
+        const y = (event.clientY - rect.top) * scaleY;
+
+        return {
+            x,
+            y,
+            inside:
+                event.clientX >= rect.left &&
+                event.clientX <= rect.right &&
+                event.clientY >= rect.top &&
+                event.clientY <= rect.bottom
+        };
+    }
+
+    /* 그림 시작 */
+    function startDrawing(event) {
+        if (!canvas.classList.contains("active") || !currentTool || event.button > 0) return;
+
+        event.preventDefault();
+        const position = getPointerPosition(event);
+        if (!position.inside) return;
+
+        recordUndo();
+        drawing = true;
+        canvas.setPointerCapture(event.pointerId);
+
+        lastX = position.x;
+        lastY = position.y;
+
+        if (currentTool === "pen") {
+            activeStroke = {
+                color: currentColor,
+                size: currentSize,
+                segments: [[{ x: position.x, y: position.y }]]
+            };
+
+            strokesByQuestion[currentStep].push(activeStroke);
+            renderStrokes();
+        } else {
+            eraserSegments = [[{ x: position.x, y: position.y }]];
+            eraseAtPoint(position);
+        }
+    }
+
+    /* 그림 이어 그리기 */
+    function continueDrawing(event) {
+        if (!drawing) return;
+        event.preventDefault();
+
+        const position = getPointerPosition(event);
+
+        if (!position.inside) {
+            lastX = null;
+            lastY = null;
+            return;
+        }
+
+        if (lastX === null || lastY === null) {
+            lastX = position.x;
+            lastY = position.y;
+
+            if (currentTool === "pen" && activeStroke) {
+                activeStroke.segments.push([{ x: position.x, y: position.y }]);
+                renderStrokes();
+            } else if (currentTool === "eraser") {
+                eraserSegments.push([{ x: position.x, y: position.y }]);
+                eraseAtPoint(position);
+            }
+
+            return;
+        }
+
+        if (currentTool === "pen" && activeStroke) {
+            activeStroke.segments[activeStroke.segments.length - 1]
+                .push({ x: position.x, y: position.y });
+
+            renderStrokes();
+        } else if (currentTool === "eraser") {
+            eraserSegments[eraserSegments.length - 1]
+                .push({ x: position.x, y: position.y });
+
+            eraseAlongSegment(
+                { x: lastX, y: lastY },
+                { x: position.x, y: position.y }
+            );
+        }
+
+        lastX = position.x;
+        lastY = position.y;
+    }
+
+    /* 점과 선분 사이의 거리 계산 */
+    function pointToSegmentDistance(point, a, b) {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+
+        if (dx === 0 && dy === 0) {
+            return Math.hypot(point.x - a.x, point.y - a.y);
+        }
+
+        const t = Math.max(0, Math.min(1,
+            ((point.x - a.x) * dx + (point.y - a.y) * dy) / (dx * dx + dy * dy)
+        ));
+
+        return Math.hypot(
+            point.x - (a.x + t * dx),
+            point.y - (a.y + t * dy)
+        );
+    }
+
+    /* 두 선분의 교차 여부 확인 */
+    function segmentsIntersect(a, b, c, d) {
+        function cross(p1, p2, p3) {
+            return (p2.x - p1.x) * (p3.y - p1.y) -
+                   (p2.y - p1.y) * (p3.x - p1.x);
+        }
+
+        const d1 = cross(a, b, c);
+        const d2 = cross(a, b, d);
+        const d3 = cross(c, d, a);
+        const d4 = cross(c, d, b);
+
+        return d1 * d2 <= 0 && d3 * d4 <= 0;
+    }
+
+    /* 지우개가 한 번 이동한 구간과 획이 만나는지 실시간 검사 */
+    function strokeTouchesEraserSegment(stroke, a, b) {
+        const radius = currentSize * 1.5 + stroke.size / 2;
+
+        for (const segment of stroke.segments) {
+            if (segment.length === 0) continue;
+
+            if (segment.length === 1) {
+                if (pointToSegmentDistance(segment[0], a, b) <= radius) return true;
+                continue;
+            }
+
+            for (let i = 1; i < segment.length; i++) {
+                const c = segment[i - 1];
+                const d = segment[i];
+
+                if (segmentsIntersect(a, b, c, d) ||
+                    pointToSegmentDistance(a, c, d) <= radius ||
+                    pointToSegmentDistance(b, c, d) <= radius ||
+                    pointToSegmentDistance(c, a, b) <= radius ||
+                    pointToSegmentDistance(d, a, b) <= radius) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /* 선분을 따라 지우기 */
+    function eraseAlongSegment(a, b) {
+        const strokes = strokesByQuestion[currentStep];
+        const remaining = strokes.filter(
+            stroke => !strokeTouchesEraserSegment(stroke, a, b)
+        );
+
+        if (remaining.length !== strokes.length) {
+            strokesByQuestion[currentStep] = remaining;
+            renderStrokes();
+            saveDrawing();
+        }
+    }
+
+    /* 특정 지점 지우기 */
+    function eraseAtPoint(point) {
+        eraseAlongSegment(point, point);
+    }
+
+    /* 그림 종료 */
+    function stopDrawing() {
+        if (!drawing) return;
+
+        drawing = false;
+        activeStroke = null;
+        eraserSegments = [];
+        lastX = null;
+        lastY = null;
+
+        saveDrawing();
+    }
+
+    /* 캔버스 포인터 이벤트 */
+    canvas.addEventListener("pointerdown", startDrawing);
+    canvas.addEventListener("pointermove", continueDrawing);
+    canvas.addEventListener("pointerup", stopDrawing);
+    canvas.addEventListener("pointercancel", stopDrawing);
+    canvas.addEventListener("lostpointercapture", stopDrawing);
+
+    /* 툴바 클릭이 캔버스 그리기로 전달되지 않도록 처리 */
+    toolbar.addEventListener("pointerdown", event => {
+        event.stopPropagation();
+    });
+
+    /* 캔버스 초기 크기 */
+    canvas.width = Math.max(1, Math.round(canvas.parentElement.clientWidth));
+    canvas.height = Math.max(1, Math.round(canvas.parentElement.clientHeight));
+    canvasReady = true;
+
+    /* 화면 크기 변경 이벤트 */
+    window.addEventListener("resize", resizeCanvas);
+
+    /* ========================================
+       08. RESULT — 정답 결과 표시
+    ======================================== */
+
+    function showResult(type, title, description) {
+        const result = document.getElementById("RESULT");
+
+        // 기존 결과 초기화
+        result.className = "RESULT";
+        result.style.display = "none";
+
+        // 같은 결과를 연속 제출해도 애니메이션 재실행
+        void result.offsetWidth;
+
+        // 결과 내용 설정
+        document.getElementById("RESULT-TITLE").textContent = title;
+        document.getElementById("RESULT-DESC").textContent = description;
+
+        // 결과 상태 적용
+        result.classList.add(type);
+
+        // 아이콘 표시
+        const icons = result.querySelectorAll(".RESULT-ICON");
+
+        icons.forEach(icon => {
+            icon.style.display = "none";
+        });
+
+        const iconIndex = {
+            WRONG: 0,
+            CORRECT: 1,
+            INFO: 2
+        };
+
+        icons[iconIndex[type]].style.display = "block";
+
+        result.style.display = "flex";
+    }
+
+    /* ========================================
+       09. QUESTION — 문제 표시 및 정답 제출
+    ======================================== */
+
+    /* 문제 표시 */
+    function showQuestion() {
+        const question = questions[currentStep];
+        const content = document.getElementById("QUESTION-CONTENT");
+
+        if (question.image) {
+            content.src = question.image;
+        } else {
+            content.removeAttribute("src");
+        }
+
+        document.getElementById("ANSWER").value = "";
+        document.getElementById("ANSWER").disabled = false;
+        document.getElementById("SUBMIT").disabled = false;
+
+        // 정답 입력칸에 자동으로 커서 위치
+        document.getElementById("ANSWER").focus();
+
+        const result = document.getElementById("RESULT");
+        result.className = "RESULT";
+        result.style.display = "none";
+
+        document.getElementById("PREV").disabled = currentStep === 0;
+        document.getElementById("NEXT").disabled =
+            currentStep === questions.length - 1 || !solvedQuestions[currentStep];
+
+        if (canvasReady) {
+            if (toolbar.classList.contains("active")) {
+                restoreDrawing();
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // 현재 단계 번호 표시
+        document.getElementById("CURRENT-STEP").textContent =
+            question.number === "END"
+                ? "END"
+                : String(currentStep + 1).padStart(2, "0");
+
+        // 현재 문제 카테고리 표시
+        document.getElementById("CURRENT-CATEGORY").textContent =
+            question.category;
+    }
+
+    /* 정답 확인 */
+    document.getElementById("SUBMIT").addEventListener("click", () => {
+        const answerInput = document.getElementById("ANSWER");
+
+        // 입력한 답의 대소문자와 띄어쓰기 정리
+        const userAnswer = answerInput.value
+            .toLowerCase()
+            .replace(/\s/g, "");
+
+        // 정답 데이터의 대소문자와 띄어쓰기 정리
+        const correctAnswer = questions[currentStep].answer
+            .toLowerCase()
+            .replace(/\s/g, "");
+
+        if (!userAnswer) {
+            showResult(
+                "INFO",
+                "정답을 입력해 주세요.",
+                "답을 입력한 후 다시 제출해 주세요."
+            );
+            return;
+        }
+
+        if (userAnswer === correctAnswer) {
+
+            // 다음 문제로 이동할 때까지 입력 잠금
+            answerInput.disabled = true;
+            document.getElementById("SUBMIT").disabled = true;
+
+            showResult(
+                "CORRECT",
+                "정답입니다!",
+                "다음 문제로 이동합니다."
+            );
+
+            solvedQuestions[currentStep] = true;
+
+            document.getElementById("NEXT").disabled =
+                currentStep === questions.length - 1;
+
+            answerInput.value = "";
+
+            const solvedStep = currentStep;
+
+            setTimeout(() => {
+                if (currentStep === solvedStep && currentStep < questions.length - 1) {
+                    clearCurrentDrawing();
+                    currentStep++;
+                    showQuestion();
+                } else if (currentStep === solvedStep) {
+                    answerInput.disabled = false;
+                    document.getElementById("SUBMIT").disabled = false;
+                }
+            }, 1000);
+
+        } else {
+
+            showResult(
+                "WRONG",
+                "정답이 아닙니다.",
+                "다시 생각해 보세요."
+            );
+
+            answerInput.value = "";
+        }
+    });
+
+    /* Enter 키로 제출 */
+    document.getElementById("ANSWER").addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            document.getElementById("SUBMIT").click();
+        }
+    });
+
+    /* ========================================
+   10. NAVIGATION — 문제 이동 및 최초 실행
+======================================== */
+
+/* 이전 단계 */
+document.getElementById("PREV").addEventListener("click", () => {
+    if (currentStep > 0) {
+        closeDrawingPanel();
+        clearCurrentDrawing();
+
+        currentStep--;
+        showQuestion();
+    }
+});
+
+/* 다음 단계: 현재 문제를 해결한 경우에만 이동 */
+document.getElementById("NEXT").addEventListener("click", () => {
+    if (currentStep < questions.length - 1 && solvedQuestions[currentStep]) {
+        closeDrawingPanel();
+        clearCurrentDrawing();
+
+        currentStep++;
+        showQuestion();
+    }
+});
+
+/* 최초 실행 */
+showQuestion();
+
+</script>
+
+    <script type="module">
+
+        // Firebase 인증 기능 불러오기
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+
+        // Firebase 설정
+        const firebaseConfig = {
+            apiKey: "AIzaSyCavsMNrji9c3Q_PmcOTa8zKnQIUeEiphM",
+            authDomain: "muzzlelab-9b7ec.firebaseapp.com",
+            projectId: "muzzlelab-9b7ec",
+            storageBucket: "muzzlelab-9b7ec.firebasestorage.app",
+            messagingSenderId: "929692385788",
+            appId: "1:929692385788:web:7569ca867b49f92392f279"
+        };
+
+
+        // Firebase 초기화
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+
+        // 로그인 상태 확인
+        onAuthStateChanged(auth, (user) => {
+
+            if (!user) {
+                location.replace("login.html");
+            }
+
+        });
+
+
+        // 로그아웃 기능
+        const logoutButton = document.getElementById("LOGOUT-BUTTON");
+
+        if (logoutButton) {
+            logoutButton.addEventListener("click", async () => {
+
+                try {
+                    await signOut(auth);
+                    location.replace("login.html");
+
+                } catch (error) {
+                    console.error("로그아웃 오류:", error);
+                    alert("로그아웃 중 문제가 발생했습니다.");
+                }
+
+            });
+        }
+
+    </script>
+
+</body>
+</html>

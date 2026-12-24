@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUZZLELAB 로그인</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background-color: #222222;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .LOGIN-PAGE {
+            width: 100%;
+            max-width: 420px;
+            margin: 60px auto;
+        }
+
+        .LOGIN-HEADER {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .LOGIN-HEADER h1 {
+            font-size: 32px;
+            margin: 0 0 8px;
+        }
+
+        .LOGIN-HEADER p {
+            color: #aaaaaa;
+            font-size: 14px;
+        }
+
+        .LOGIN-FORM {
+            background-color: #292929;
+            border: 1px solid #666666;
+            border-radius: 5px;
+            padding: 25px;
+        }
+
+        .LOGIN-FORM h2 {
+            font-size: 22px;
+            margin: 0 0 22px;
+        }
+
+        .LOGIN-FORM input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin-bottom: 12px;
+            background-color: #222222;
+            color: #ffffff;
+            border: 1px solid #666666;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .LOGIN-FORM button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 10px;
+            background-color: #383838;
+            color: #ffffff;
+            border: 1px solid #666666;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .LOGIN-FORM button:hover {
+            background-color: #505050;
+        }
+
+        .LOGIN-DIVIDER {
+            margin: 22px 0;
+            text-align: center;
+            color: #888888;
+            font-size: 13px;
+        }
+
+        #AUTH-MESSAGE {
+            color: #e58a8a;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="LOGIN-PAGE">
+
+        <div class="LOGIN-HEADER">
+            <h1>MUZZLELAB</h1>
+            <p>미궁 풀이 사이트 뮤즐랩</p>
+        </div>
+
+        <div class="LOGIN-FORM">
+
+            <h2>로그인</h2>
+
+            <input
+                type="text"
+                id="NICKNAME"
+                placeholder="닉네임 (회원가입 시)"
+            >
+
+            <input
+                type="email"
+                id="EMAIL"
+                placeholder="이메일"
+            >
+
+            <input
+                type="password"
+                id="PASSWORD"
+                placeholder="비밀번호"
+            >
+
+            <button type="button" id="EMAIL-LOGIN">
+                로그인
+            </button>
+
+            <button type="button" id="EMAIL-SIGNUP">
+                회원가입
+            </button>
+
+            <p id="AUTH-MESSAGE"></p>
+
+        </div>
+
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script type="module" src="auth.js"></script>
+
+</body>
+</html>
+
